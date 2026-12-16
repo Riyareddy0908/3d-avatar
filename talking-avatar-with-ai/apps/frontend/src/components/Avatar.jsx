@@ -25,9 +25,10 @@ export function Avatar(props) {
     setFacialExpression(message.facialExpression);
     setLipsync(message.lipsync);
     const audio = new Audio("data:audio/mp3;base64," + message.audio);
-    audio.play();
+    audio.play().catch(() => onMessagePlayed());
     setAudio(audio);
     audio.onended = onMessagePlayed;
+    audio.onerror = onMessagePlayed;
   }, [message]);
 
 

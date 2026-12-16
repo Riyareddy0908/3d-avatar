@@ -1,4 +1,4 @@
-import { convertTextToSpeech } from "./amazonpolly.mjs";
+import { convertTextToSpeech } from "./macTTS.mjs";
 import { getPhonemes } from "./rhubarbLipSync.mjs";
 import { readJsonTranscript, audioFileToBase64 } from "../utils/files.mjs";
 import path from "path";

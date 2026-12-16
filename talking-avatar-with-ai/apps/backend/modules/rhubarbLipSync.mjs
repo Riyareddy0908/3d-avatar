@@ -22,10 +22,12 @@ export const getPhonemes = async ({ message }) => {
     });
     
     // STEP 2: Run Rhubarb (Original Engine)
-    // We wrap paths in quotes to handle spaces in folder names
-    await execCommand({ 
-      command: `rhubarb -f json -o "${jsonPath}" "${wavPath}"` 
-    });
+    const rhubarbBin = path.join(backendDir, "rhubarb");
+    const isLinux = process.platform === "linux";
+    const rhubarbCmd = isLinux
+      ? `"${rhubarbBin}" -f json -r phonetic -o "${jsonPath}" "${wavPath}"`
+      : `arch -x86_64 "${rhubarbBin}" -f json -r phonetic -o "${jsonPath}" "${wavPath}"`;
+    await execCommand({ command: rhubarbCmd });
 
     console.log(`[LipSync] Engine finished in ${new Date().getTime() - time}ms`);
   } catch (error) {

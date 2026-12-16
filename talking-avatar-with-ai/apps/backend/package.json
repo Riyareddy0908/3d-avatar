@@ -8,6 +8,7 @@
     "dev": "nodemon server.js --ext js"
   },
   "dependencies": {
+    "@aws-sdk/client-polly": "^3.1191.0",
     "@langchain/core": "^1.1.18",
     "@langchain/mistralai": "^1.0.4",
     "@langchain/openai": "^0.0.12",

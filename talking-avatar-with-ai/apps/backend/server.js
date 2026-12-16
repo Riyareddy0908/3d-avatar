@@ -24,7 +24,7 @@ const processToAvatar = async (text) => {
       },
       { role: "user", content: text }
     ],
-    model: "llama-3.1-8b-instant", // FASTEST MODEL
+    model: "openai/gpt-oss-20b",
   });
 
   const aiText = completion.choices[0].message.content;
@@ -57,10 +57,12 @@ app.post("/sts", async (req, res) => {
 });
 
 app.post("/tts", async (req, res) => {
+  console.log("[TTS] Received message:", req.body.message);
   const messages = await processToAvatar(req.body.message);
   res.send({ messages });
 });
 app.get("/", (req, res) => {
   res.send("Fast Avatar Server is running.");
 });
-app.listen(3001, () => console.log("🚀 Fast Avatar Server: http://localhost:3001"));
+const PORT = process.env.PORT || 3001;
+app.listen(PORT, () => console.log(`🚀 Fast Avatar Server: http://localhost:${PORT}`));

@@ -1,0 +1,7 @@
+node_modules
+audios/*.mp3
+audios/*.wav
+audios/*.json
+audios/*.webm
+*.log
+.env
