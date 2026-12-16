@@ -4,7 +4,7 @@ RUN apt-get update && apt-get install -y \
     python3 python3-pip ffmpeg wget unzip \
     && rm -rf /var/lib/apt/lists/*
 
-RUN pip3 install edge-tts --break-system-packages
+RUN pip3 install gtts --break-system-packages
 
 WORKDIR /app
 

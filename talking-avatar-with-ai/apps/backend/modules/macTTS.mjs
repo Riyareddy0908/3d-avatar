@@ -1,14 +1,19 @@
 import { exec } from "child_process";
 import { promisify } from "util";
+import fs from "fs";
+import path from "path";
+import os from "os";
 
 const execAsync = promisify(exec);
-const VOICE = "en-US-AndrewNeural";
-const EDGE_TTS = process.platform === "linux"
-  ? "edge-tts"
-  : "/tmp/kokoro_env/bin/edge-tts";
 
 export async function convertTextToSpeech({ text, fileName }) {
-  const safeText = text.replace(/"/g, '\\"');
-  await execAsync(`${EDGE_TTS} --voice ${VOICE} --text "${safeText}" --write-media "${fileName}"`);
-  console.log(`[EdgeTTS] Audio saved to: ${fileName}`);
+  const tmpScript = path.join(os.tmpdir(), `tts_${Date.now()}.py`);
+  const script = `from gtts import gTTS\ntts = gTTS(${JSON.stringify(text)}, lang='en', tld='com')\ntts.save(${JSON.stringify(fileName)})\n`;
+  fs.writeFileSync(tmpScript, script);
+  try {
+    await execAsync(`python3 "${tmpScript}"`);
+    console.log(`[gTTS] Audio saved to: ${fileName}`);
+  } finally {
+    fs.unlinkSync(tmpScript);
+  }
 }
