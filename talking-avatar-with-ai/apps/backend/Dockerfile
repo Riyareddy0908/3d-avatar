@@ -15,13 +15,6 @@ RUN mkdir -p /app/piper_voices \
 
 WORKDIR /app
 
-RUN wget -q https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip \
-    && unzip -q Rhubarb-Lip-Sync-1.14.0-Linux.zip \
-    && cp Rhubarb-Lip-Sync-1.14.0-Linux/rhubarb /app/rhubarb \
-    && cp -r Rhubarb-Lip-Sync-1.14.0-Linux/res /app/res \
-    && rm -rf Rhubarb-Lip-Sync-1.14.0-Linux* \
-    && chmod +x /app/rhubarb
-
 COPY package.json ./
 RUN npm install
 

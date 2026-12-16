@@ -23,7 +23,7 @@ export const lipSync = async ({ messages }) => {
         await convertTextToSpeech({ text: message.text, fileName: mp3File });
         
         // Step 2: High-Accuracy Sync (Original Engine)
-        await getPhonemes({ message: index });
+        await getPhonemes({ message: index, text: message.text });
 
         // Step 3: Package for Frontend
         message.audio = await audioFileToBase64({ fileName: mp3File });
