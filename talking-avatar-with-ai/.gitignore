@@ -36,8 +36,9 @@ yarn-error.log*
 next-env.d.ts
 piper_voices/
 
-# Speech artifacts regenerated on every request. intro_* and api_* are
-# deliberately NOT ignored — defaultMessages.mjs reads those off disk.
+# Speech artifacts, all regenerated per request. in_* is what /sts writes
+# while transcribing, and leaks only if the process dies mid-request.
 apps/backend/audios/message_*
 apps/backend/audios/temp_*
 apps/backend/audios/voice_*
+apps/backend/audios/in_*
