@@ -71,11 +71,7 @@ export const getPhonemes = async ({ message, text }) => {
     const wavPath = path.join(backendDir, "audios", `message_${message}.wav`);
     const jsonPath = path.join(backendDir, "audios", `message_${message}.json`);
 
-    await execCommand({
-      command: `ffmpeg -y -i "${mp3Path}" -ac 1 -ar 16000 -acodec pcm_s16le "${wavPath}"`,
-    });
-
-    const duration = await getAudioDuration(wavPath);
+    const duration = await getAudioDuration(mp3Path);
     const mouthCues = textToMouthCues(text || "", duration);
 
     fs.writeFileSync(jsonPath, JSON.stringify({ mouthCues }, null, 2));
