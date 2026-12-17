@@ -15,21 +15,43 @@ const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 app.use(express.json({ limit: "50mb" }));
 app.use(cors({ origin: "*", methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],}));
+const ANIMATION_MAP = {
+  happy:     { animation: "TalkingOne",        facialExpression: "smile" },
+  excited:   { animation: "TalkingTwo",        facialExpression: "surprised" },
+  thoughtful:{ animation: "ThoughtfulHeadShake", facialExpression: "thoughtful" },
+  surprised: { animation: "Surprised",         facialExpression: "surprised" },
+  dismissive:{ animation: "DismissingGesture", facialExpression: "default" },
+  sad:       { animation: "SadIdle",           facialExpression: "sad" },
+  angry:     { animation: "Angry",             facialExpression: "angry" },
+  default:   { animation: "TalkingThree",      facialExpression: "default" },
+};
+
 const processToAvatar = async (text) => {
   const completion = await groq.chat.completions.create({
     messages: [
       {
         role: "system",
-        content: "Your name is Nova. Reply in 1-2 short sentences only. Be direct and friendly."
+        content: `Your name is Nova. Reply in 1-2 short sentences only. Be direct and friendly.
+Also pick ONE animation tag that best matches your response tone and append it on a new line at the very end, exactly like: [ANIM:happy]
+Available tags: happy, excited, thoughtful, surprised, dismissive, sad, angry, default`
       },
       { role: "user", content: text }
     ],
     model: "openai/gpt-oss-20b",
-    max_tokens: 120,
+    max_tokens: 140,
   });
 
-  const aiText = completion.choices[0].message.content;
-  return await lipSync({ messages: [{ text: aiText, facialExpression: "smile", animation: "TalkingOne" }] });
+  let aiText = completion.choices[0].message.content;
+
+  // Extract animation tag
+  const animMatch = aiText.match(/\[ANIM:(\w+)\]/);
+  const animKey = animMatch ? animMatch[1] : "default";
+  aiText = aiText.replace(/\[ANIM:\w+\]/, "").trim();
+
+  const { animation, facialExpression } = ANIMATION_MAP[animKey] || ANIMATION_MAP.default;
+  console.log(`[Anim] ${animKey} → ${animation}`);
+
+  return await lipSync({ messages: [{ text: aiText, facialExpression, animation }] });
 };
 
 app.post("/sts", async (req, res) => {
