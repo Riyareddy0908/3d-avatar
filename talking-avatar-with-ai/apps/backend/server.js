@@ -18,17 +18,18 @@ app.use(cors({ origin: "*", methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],}
 const processToAvatar = async (text) => {
   const completion = await groq.chat.completions.create({
     messages: [
-      { 
-        role: "system", 
-        content: "You're name is nova. Respond ONLY in English. give 4 to 5 sentaces response. Be extremely brief for speed." 
+      {
+        role: "system",
+        content: "Your name is Nova. Reply in 1-2 short sentences only. Be direct and friendly."
       },
       { role: "user", content: text }
     ],
     model: "openai/gpt-oss-20b",
+    max_tokens: 120,
   });
 
   const aiText = completion.choices[0].message.content;
-  return await lipSync({ messages: [{ text: aiText, facialExpression: "smile", animation: "Talking_1" }] });
+  return await lipSync({ messages: [{ text: aiText, facialExpression: "smile", animation: "TalkingOne" }] });
 };
 
 app.post("/sts", async (req, res) => {

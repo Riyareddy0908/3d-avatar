@@ -12,13 +12,13 @@ import morphTargets from "../constants/morphTargets";
 export function Avatar(props) {
   const { nodes, materials, scene } = useGLTF("/models/avatar.glb");
   const { animations } = useGLTF("/models/animations.glb");
-  const { message, onMessagePlayed } = useSpeech();
+  const { message, onMessagePlayed, loading } = useSpeech();
   const [lipsync, setLipsync] = useState();
   const [setupMode, setSetupMode] = useState(false);
 
   useEffect(() => {
     if (!message) {
-      setAnimation("Idle");
+      setAnimation(loading ? "ThoughtfulHeadShake" : "Idle");
       return;
     }
     setAnimation(message.animation);
@@ -29,7 +29,7 @@ export function Avatar(props) {
     setAudio(audio);
     audio.onended = onMessagePlayed;
     audio.onerror = onMessagePlayed;
-  }, [message]);
+  }, [message, loading]);
 
 
   const group = useRef();
