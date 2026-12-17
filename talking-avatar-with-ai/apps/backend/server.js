@@ -16,14 +16,16 @@ const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 app.use(express.json({ limit: "50mb" }));
 app.use(cors({ origin: "*", methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],}));
 const ANIMATION_MAP = {
-  happy:     { animation: "TalkingOne",        facialExpression: "smile" },
-  excited:   { animation: "TalkingTwo",        facialExpression: "surprised" },
-  thoughtful:{ animation: "ThoughtfulHeadShake", facialExpression: "thoughtful" },
-  surprised: { animation: "Surprised",         facialExpression: "surprised" },
-  dismissive:{ animation: "DismissingGesture", facialExpression: "default" },
-  sad:       { animation: "SadIdle",           facialExpression: "sad" },
-  angry:     { animation: "Angry",             facialExpression: "angry" },
-  default:   { animation: "TalkingThree",      facialExpression: "default" },
+  happy:     { animation: "TalkingOne",                facialExpression: "smile" },
+  excited:   { animation: "TalkingTwo",                facialExpression: "surprised" },
+  thoughtful:{ animation: "M_Standing_Expressions_001", facialExpression: "thoughtful" },
+  surprised: { animation: "Surprised",                 facialExpression: "surprised" },
+  dismissive:{ animation: "DismissingGesture",         facialExpression: "default" },
+  sad:       { animation: "SadIdle",                   facialExpression: "sad" },
+  angry:     { animation: "Angry",                     facialExpression: "angry" },
+  curious:   { animation: "M_Standing_Expressions_004", facialExpression: "default" },
+  confident: { animation: "M_Standing_Expressions_007", facialExpression: "smile" },
+  default:   { animation: "TalkingThree",              facialExpression: "default" },
 };
 
 const processToAvatar = async (text) => {
@@ -33,7 +35,7 @@ const processToAvatar = async (text) => {
         role: "system",
         content: `Your name is Nova. Reply in 1-2 short sentences only. Be direct and friendly.
 Also pick ONE animation tag that best matches your response tone and append it on a new line at the very end, exactly like: [ANIM:happy]
-Available tags: happy, excited, thoughtful, surprised, dismissive, sad, angry, default`
+Available tags: happy, excited, thoughtful, surprised, dismissive, sad, angry, curious, confident, default`
       },
       { role: "user", content: text }
     ],
