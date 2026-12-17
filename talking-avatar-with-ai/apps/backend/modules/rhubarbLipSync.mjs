@@ -54,15 +54,21 @@ function textToMouthCues(text, durationSec) {
   return cues;
 }
 
-async function getAudioDuration(wavPath) {
-  try {
-    const stdout = await execCommand({
-      command: `ffprobe -v error -show_entries format=duration -of csv=p=0 "${wavPath}"`,
-    });
-    return parseFloat(stdout.trim()) || 3.0;
-  } catch {
-    return 3.0;
+async function getAudioDuration(audioPath) {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    try {
+      const stat = fs.statSync(audioPath);
+      if (stat.size > 1000) {
+        const stdout = await execCommand({
+          command: `ffprobe -v error -show_entries format=duration -of csv=p=0 "${audioPath}"`,
+        });
+        const dur = parseFloat(stdout.trim());
+        if (dur > 0) return dur;
+      }
+    } catch {}
+    await new Promise(r => setTimeout(r, 200));
   }
+  return 3.0;
 }
 
 export const getPhonemes = async ({ message, text }) => {

@@ -1,4 +1,4 @@
-import { exec } from "child_process";
+import { spawn, exec } from "child_process";
 import { promisify } from "util";
 import fs from "fs";
 import path from "path";
@@ -18,10 +18,18 @@ export async function convertTextToSpeech({ text, fileName }) {
 }
 
 async function edgeTTS(text, fileName) {
-  const EDGE_TTS = "/tmp/kokoro_env/bin/edge-tts";
-  const safeText = text.replace(/"/g, '\\"');
-  await execAsync(`${EDGE_TTS} --voice en-US-AndrewNeural --text "${safeText}" --write-media "${fileName}"`);
-  console.log(`[EdgeTTS] Audio saved to: ${fileName}`);
+  // Use macOS built-in `say` with Eddy (US) male voice — works fully offline
+  const aiffFile = fileName.replace(/\.mp3$/, ".aiff");
+  await new Promise((resolve, reject) => {
+    const proc = spawn("say", ["-v", "Eddy (English (US))", "-o", aiffFile, "--", text]);
+    proc.on("close", code => code === 0 ? resolve() : reject(new Error(`say exited ${code}`)));
+    proc.on("error", reject);
+  });
+  // Convert AIFF → MP3
+  await execAsync(`ffmpeg -y -i "${aiffFile}" -codec:a libmp3lame -q:a 2 "${fileName}"`);
+  fs.unlinkSync(aiffFile);
+  const size = fs.statSync(fileName).size;
+  console.log(`[macOS say] Audio saved to: ${fileName} (${size} bytes)`);
 }
 
 async function piperTTS(text, fileName) {
