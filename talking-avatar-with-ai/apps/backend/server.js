@@ -16,16 +16,16 @@ const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 app.use(express.json({ limit: "50mb" }));
 app.use(cors({ origin: "*", methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],}));
 const ANIMATION_MAP = {
-  happy:     { animation: "HappyIdle",          facialExpression: "smile" },
-  excited:   { animation: "TalkingTwo",         facialExpression: "surprised" },
-  thoughtful:{ animation: "ThoughtfulHeadShake",facialExpression: "default" },
-  surprised: { animation: "Surprised",          facialExpression: "surprised" },
-  dismissive:{ animation: "TalkingThree",       facialExpression: "default" },
-  sad:       { animation: "Idle",               facialExpression: "default" },
-  angry:     { animation: "TalkingOne",         facialExpression: "default" },
-  curious:   { animation: "ThoughtfulHeadShake",facialExpression: "default" },
-  confident: { animation: "TalkingTwo",         facialExpression: "default" },
-  default:   { animation: "TalkingThree",       facialExpression: "default" },
+  happy:     { animation: "TalkingOne",        facialExpression: "smile" },
+  excited:   { animation: "TalkingTwo",        facialExpression: "surprised" },
+  thoughtful:{ animation: "ThoughtfulHeadShake", facialExpression: "thoughtful" },
+  surprised: { animation: "Surprised",         facialExpression: "surprised" },
+  dismissive:{ animation: "DismissingGesture", facialExpression: "default" },
+  sad:       { animation: "SadIdle",           facialExpression: "sad" },
+  angry:     { animation: "Angry",             facialExpression: "angry" },
+  curious:   { animation: "ThoughtfulHeadShake", facialExpression: "default" },
+  confident: { animation: "TalkingTwo",        facialExpression: "smile" },
+  default:   { animation: "TalkingThree",      facialExpression: "default" },
 };
 
 const processToAvatar = async (text) => {
