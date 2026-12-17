@@ -35,3 +35,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 piper_voices/
+
+# Speech artifacts regenerated on every request. intro_* and api_* are
+# deliberately NOT ignored — defaultMessages.mjs reads those off disk.
+apps/backend/audios/message_*
+apps/backend/audios/temp_*
+apps/backend/audios/voice_*
