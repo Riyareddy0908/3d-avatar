@@ -1,5 +1,5 @@
 import { convertTextToSpeech } from "./macTTS.mjs";
-import { getPhonemes } from "./rhubarbLipSync.mjs";
+import { getPhonemes } from "./phonemeLipSync.mjs";
 import { readJsonTranscript, audioFileToBase64 } from "../utils/files.mjs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -19,10 +19,10 @@ export const lipSync = async ({ messages }) => {
       const jsonFile = path.join(audioDir, `message_${index}.json`);
 
       try {
-        // Step 1: Generate Audio (Fast ElevenLabs Turbo)
+        // Step 1: Generate Audio (Piper)
         await convertTextToSpeech({ text: message.text, fileName: mp3File });
-        
-        // Step 2: High-Accuracy Sync (Original Engine)
+
+        // Step 2: Phoneme-accurate mouth cues (espeak-ng)
         await getPhonemes({ message: index, text: message.text });
 
         // Step 3: Package for Frontend

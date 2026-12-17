@@ -1,7 +1,7 @@
 FROM --platform=linux/amd64 node:20-slim
 
 RUN apt-get update && apt-get install -y \
-    python3 python3-pip ffmpeg wget unzip \
+    python3 python3-pip ffmpeg wget unzip espeak-ng \
     && rm -rf /var/lib/apt/lists/*
 
 RUN pip3 install piper-tts --break-system-packages

@@ -40,10 +40,18 @@ Available tags: happy, excited, thoughtful, surprised, dismissive, sad, angry, c
       { role: "user", content: text }
     ],
     model: "openai/gpt-oss-20b",
-    max_tokens: 140,
+    // gpt-oss reasons before answering and that reasoning bills against
+    // max_tokens. At 140 it routinely spent the entire budget thinking and
+    // returned empty content, leaving the avatar silent.
+    reasoning_effort: "low",
+    max_tokens: 512,
   });
 
-  let aiText = completion.choices[0].message.content;
+  let aiText = completion.choices[0].message.content?.trim();
+  if (!aiText) {
+    console.warn(`[LLM] Empty content (finish_reason: ${completion.choices[0].finish_reason})`);
+    aiText = "Sorry, I didn't catch that — could you say it again?";
+  }
 
   // Extract animation tag
   const animMatch = aiText.match(/\[ANIM:(\w+)\]/);
